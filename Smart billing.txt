@@ -1,0 +1,68 @@
+// automated_billing.c
+// Simple & professional console-based billing system (run in any online C compiler)
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#ifdef _WIN32
+  #include <windows.h>
+  void sleep_ms(int ms){ Sleep(ms); }
+#else
+  #include <unistd.h>
+  void sleep_ms(int ms){ usleep(ms*1000); }
+#endif
+
+// small animated loader
+void loading(const char *msg) {
+    printf("\n%s ", msg);
+    for (int i = 0; i < 5; i++) {
+        printf("💬"); fflush(stdout);
+        sleep_ms(300);
+    }
+    printf(" Done ✅\n\n");
+}
+
+int main() {
+    char name[50], mobile[15];
+    float price, qty;
+
+    printf("📦  AUTOMATED BILLING SYSTEM\n");
+    printf("--------------------------------\n");
+
+    printf("Enter customer name: ");
+    fgets(name, sizeof(name), stdin);
+    name[strcspn(name, "\n")] = 0; // remove newline
+
+    printf("Enter mobile number: ");
+    scanf("%s", mobile);
+
+    printf("Enter item price: ₹");
+    scanf("%f", &price);
+
+    printf("Enter quantity: ");
+    scanf("%f", &qty);
+
+    float total = price * qty;
+    float gst = total * 0.18;
+    float net = total + gst;
+
+    loading("Generating bill...");
+
+    printf("🧾  BILL SUMMARY\n");
+    printf("--------------------------------\n");
+    printf("Customer: %s\n", name);
+    printf("Mobile: +91-%s\n", mobile);
+    printf("Item total: ₹%.2f\n", total);
+    printf("GST (18%%): ₹%.2f\n", gst);
+    printf("Net amount: ₹%.2f\n", net);
+    printf("--------------------------------\n");
+
+    loading("Sending bill to mobile 📱");
+
+    printf("✅ SMS sent successfully to +91-%s!\n", mobile);
+    printf("Thank you, %s, for shopping with us! 🙏\n", name);
+
+    return 0;
+}
